@@ -1,0 +1,15 @@
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\bin\Debug\net10.0\LoanKiosk.exe
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\bin\Debug\net10.0\LoanKiosk.deps.json
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\bin\Debug\net10.0\LoanKiosk.runtimeconfig.json
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\bin\Debug\net10.0\LoanKiosk.dll
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\bin\Debug\net10.0\LoanKiosk.pdb
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.AssemblyInfoInputs.cache
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.AssemblyInfo.cs
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.csproj.CoreCompileInputs.cache
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.sourcelink.json
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.dll
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\refint\LoanKiosk.dll
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.pdb
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\LoanKiosk.genruntimeconfig.cache
+C:\Users\Student\Downloads\Gen\LoanKioskTest\LoanKiosk\obj\Debug\net10.0\ref\LoanKiosk.dll

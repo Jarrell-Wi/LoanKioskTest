@@ -54,7 +54,7 @@ public static class Program
             {
                 int Attempt = Convert.ToInt32(Expected);
                 if (Attempt > 0) {return Attempt;}
-                Console.WriteLine("Valid datatype entered\n>Expected posive non-zero int");
+                Console.WriteLine("Valid datatype entered\n>Expected positive non-zero int");
             }
             catch
             {
@@ -91,7 +91,7 @@ public static class Program
 
     public static bool IsValidToken(int token)
     {
-        for (int i = 0; i <= VALID_TOKENS.Length; i++)
+        for (int i = 0; i <= VALID_TOKENS.Length - 1; i++)
         {
             if (VALID_TOKENS[i] == token)
                 return true;
@@ -116,7 +116,7 @@ public static class Program
     public static int TotalPaid()
     {
         int total = 0;
-        for (int i = 0; i <= insertedCount; i++)
+        for (int i = 0; i <= insertedCount - 1; i++)
         {
             total += insertedTokens[i];
         }
@@ -127,6 +127,7 @@ public static class Program
     // Examples: 350 -> [200, 100, 50], 0 -> [].
     public static int[] MakeRefund(int refundPence)
     {
+        Console.WriteLine($"Refunding {refundPence}p");
         int[] refund = new int[refundPence / 50 + 1];
         int count = 0;
 
@@ -136,7 +137,7 @@ public static class Program
             for (int i = 0; i < VALID_TOKENS.Length; i++)
             {
                 int token = VALID_TOKENS[i];
-                if (refundPence > token)
+                if (refundPence >= token)
                 {
                     refund[count] = token;
                     count++;
@@ -171,18 +172,35 @@ public static class Program
 
         while (TotalPaid() < charge)
         {
-            Console.Write("Insert token (p): ");
-            int token = ExpectInt();
-
-            if (!IsValidToken(token))
+            if (insertedCount == 20)
             {
-                Console.WriteLine("Unsupported token.");
+                Console.WriteLine("Max amount of tokens reached, refunding payment");
+                foreach (int i in MakeRefund(TotalPaid()))
+                {
+                    Console.WriteLine($">{i}");
+                }
+                insertedCount = 0;
+                insertedTokens = new int[20];
+                
+                
             }
             else
             {
-                AddToken(token);
+                Console.Write("Insert token (p): ");
+                int token = ExpectInt();
+
+                if (!IsValidToken(token))
+                {
+                    Console.WriteLine("Unsupported token.");
+                }
+                else
+                {
+                    AddToken(token);
+                }
             }
         }
+        if (charge == TotalPaid()) {Console.WriteLine("Exact change given, no refund.");}
+        else if (TotalPaid() > charge) {MakeRefund(TotalPaid() - charge);}
     }
 
     public static void CompleteLoan(int itemIndex, int days)
