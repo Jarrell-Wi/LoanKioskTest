@@ -44,6 +44,16 @@ public static class Program
     private static int insertedCount = 0;
 
     // Returns 0..2 for a valid number/name, otherwise -1.
+    public static string StripLeading(string Word)
+    {
+        if (Word[0] == ' ' ){ return StripLeading(Word[1..]);}
+        return Word;
+    }
+    public static string StripTrailing(string Word)
+    {
+        if (Word[^1] == ' '){ return StripTrailing(Word[0..^1]);}
+        return Word;
+    }
     public static int ExpectInt()
     {
         bool Invalid = true;
@@ -230,6 +240,7 @@ public static class Program
         Console.Write("Select equipment by number or name: ");
 
         string choice = Console.ReadLine()!;
+        string Trimmed = StripLeading(StripTrailing(choice));
         int selectedItem = FindItemIndex(choice);
 
         if (selectedItem == -1)
