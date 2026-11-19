@@ -75,6 +75,7 @@ public static class Program
     }
     public static int FindItemIndex(string userInput)
     {
+        Console.WriteLine(userInput);
         if (userInput == "1") return 0;
         if (userInput == "2") return 1;
         if (userInput == "3") return 2;
@@ -240,7 +241,7 @@ public static class Program
         Console.Write("Select equipment by number or name: ");
 
         string choice = Console.ReadLine()!;
-        string Trimmed = StripLeading(StripTrailing(choice));
+        choice = StripLeading(StripTrailing(choice));
         int selectedItem = FindItemIndex(choice);
 
         if (selectedItem == -1)
