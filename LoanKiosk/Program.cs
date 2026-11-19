@@ -217,7 +217,7 @@ public static class Program
             }
         }
         if (charge == TotalPaid()) {Console.WriteLine("No refund due.");}
-        else if (TotalPaid() > charge) {foreach (int i in MakeRefund(TotalPaid() - charge)){Console.WriteLine($"i");}}
+        else if (TotalPaid() > charge) {foreach (int i in MakeRefund(TotalPaid() - charge)){Console.WriteLine($"{i}");}}
     }
 
     public static void CompleteLoan(int itemIndex, int days)
