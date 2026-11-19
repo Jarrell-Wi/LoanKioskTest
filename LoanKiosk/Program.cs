@@ -32,6 +32,7 @@
 // -----------------------------------------------------------------------------
 
 using System;
+using System.Security.Principal;
 
 public static class Program
 {
@@ -43,10 +44,29 @@ public static class Program
     private static int insertedCount = 0;
 
     // Returns 0..2 for a valid number/name, otherwise -1.
+    public static int ExpectInt()
+    {
+        bool Invalid = true;
+        while (Invalid)
+        {
+            string Expected = Console.ReadLine()!;
+            try
+            {
+                int Attempt = Convert.ToInt32(Expected);
+                if (Attempt > 0) {return Attempt;}
+                Console.WriteLine("Valid datatype entered\n>Expected posive non-zero int");
+            }
+            catch
+            {
+                Console.WriteLine("Invalid datatype entered\n>Expected int");
+            }
+        }
+        return 0;
+    }
     public static int FindItemIndex(string userInput)
     {
         if (userInput == "1") return 0;
-        if (userInput == "2") return 1
+        if (userInput == "2") return 1;
         if (userInput == "3") return 2;
 
         for (int i = 0; i < ITEMS.Length; i++)
@@ -66,7 +86,7 @@ public static class Program
         if (days < 1 && days > 7)
             return -1;
 
-        return DAILY_RATES[itemIndex] + days;
+        return DAILY_RATES[itemIndex] * days;
     }
 
     public static bool IsValidToken(int token)
@@ -140,8 +160,8 @@ public static class Program
     public static int ReadLoanDays()
     {
         Console.Write("Loan duration in days (1-7): ");
-        string input = Console.ReadLine();
-        int days = int.Parse(input);
+        int days = ExpectInt();
+        while (days > 7 || days < 1) {Console.WriteLine("not range 1-7"); days = ExpectInt();}
         return days;
     }
 
@@ -152,8 +172,7 @@ public static class Program
         while (TotalPaid() < charge)
         {
             Console.Write("Insert token (p): ");
-            string input = Console.ReadLine();
-            int token = int.Parse(input);
+            int token = ExpectInt();
 
             if (!IsValidToken(token))
             {
@@ -168,7 +187,7 @@ public static class Program
 
     public static void CompleteLoan(int itemIndex, int days)
     {
-        string charge = CalculateCharge(itemIndex, days);
+        int charge = CalculateCharge(itemIndex, days);
         int paid = TotalPaid();
 
         if (paid < charge)
@@ -192,7 +211,7 @@ public static class Program
         Console.WriteLine("1) Camera 300p/day  2) Tripod 150p/day  3) Audio Recorder 250p/day");
         Console.Write("Select equipment by number or name: ");
 
-        string choice = Console.ReadLine();
+        string choice = Console.ReadLine()!;
         int selectedItem = FindItemIndex(choice);
 
         if (selectedItem == -1)
