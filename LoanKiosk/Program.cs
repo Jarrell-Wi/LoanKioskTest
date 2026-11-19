@@ -46,11 +46,13 @@ public static class Program
     // Returns 0..2 for a valid number/name, otherwise -1.
     public static string StripLeading(string Word)
     {
+        if (string.IsNullOrEmpty(Word)){return "";}
         if (Word[0] == ' ' ){ return StripLeading(Word[1..]);}
         return Word;
     }
     public static string StripTrailing(string Word)
     {
+        if (string.IsNullOrEmpty(Word)){return "";}
         if (Word[^1] == ' '){ return StripTrailing(Word[0..^1]);}
         return Word;
     }
@@ -60,6 +62,7 @@ public static class Program
         while (Invalid)
         {
             string Expected = Console.ReadLine()!;
+            if (Expected == null){ throw new InvalidOperationException("No more input available");}
             try
             {
                 int Attempt = Convert.ToInt32(Expected);
@@ -74,15 +77,17 @@ public static class Program
         return 0;
     }
     public static int FindItemIndex(string userInput)
-    {
-        Console.WriteLine(userInput);
+    {   
+        if (string.IsNullOrEmpty(userInput)) {return -1;}
+
+        userInput = StripTrailing(StripLeading(userInput.ToLower()));
         if (userInput == "1") return 0;
         if (userInput == "2") return 1;
         if (userInput == "3") return 2;
 
         for (int i = 0; i < ITEMS.Length; i++)
         {
-            if (ITEMS[i] == userInput)
+            if (ITEMS[i].ToLower() == userInput)
                 return i;
         }
         return -1;
@@ -91,10 +96,10 @@ public static class Program
     // Returns the total charge, or -1 for an invalid item or duration.
     public static int CalculateCharge(int itemIndex, int days)
     {
-        if (itemIndex < 0 || itemIndex > DAILY_RATES.Length)
+        if (itemIndex < 0 || itemIndex >= DAILY_RATES.Length)
             return -1;
 
-        if (days < 1 && days > 7)
+        if (days < 1 || days > 7)
             return -1;
 
         return DAILY_RATES[itemIndex] * days;
@@ -119,6 +124,7 @@ public static class Program
     // Returns true when the token was stored; false when storage is full.
     public static bool AddToken(int token)
     {
+        if (insertedCount >= insertedTokens.Length) {return false;}
         insertedTokens[insertedCount] = token;
         insertedCount++;
         return true;
@@ -138,7 +144,7 @@ public static class Program
     // Examples: 350 -> [200, 100, 50], 0 -> [].
     public static int[] MakeRefund(int refundPence)
     {
-        Console.WriteLine($"Refunding {refundPence}p");
+        if (refundPence <= 0) { return new int[0];}
         int[] refund = new int[refundPence / 50 + 1];
         int count = 0;
 
@@ -210,25 +216,30 @@ public static class Program
                 }
             }
         }
-        if (charge == TotalPaid()) {Console.WriteLine("Exact change given, no refund.");}
-        else if (TotalPaid() > charge) {MakeRefund(TotalPaid() - charge);}
+        if (charge == TotalPaid()) {Console.WriteLine("No refund due.");}
+        else if (TotalPaid() > charge) {foreach (int i in MakeRefund(TotalPaid() - charge)){Console.WriteLine($"i");}}
     }
 
     public static void CompleteLoan(int itemIndex, int days)
     {
         int charge = CalculateCharge(itemIndex, days);
+        if (charge < 0) {Console.WriteLine("Invalid loan details"); return;}
         int paid = TotalPaid();
 
         if (paid < charge)
+        {
+            Console.WriteLine("Insufficient payment, loan not confirmed.");
+        }
+        else if (paid == charge)
+        {
+            Console.WriteLine($"Loan confirmed: {ITEMS[itemIndex]} for {days} day(s). No refund due.");
+        }
+        else
         {
             int refundDue = paid - charge;
             int[] refundTokens = MakeRefund(refundDue);
             Console.WriteLine($"Loan confirmed: {ITEMS[itemIndex]} for {days} day(s).");
             Console.WriteLine($"Refund due: {refundDue}p in {refundTokens.Length} token(s).");
-        }
-        else if (paid == charge)
-        {
-            Console.WriteLine($"Loan confirmed: {ITEMS[itemIndex]} for {days} day(s). No refund due.");
         }
     }
 
