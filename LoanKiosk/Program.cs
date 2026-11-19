@@ -37,7 +37,7 @@ using System.Security.Principal;
 public static class Program
 {
     public static string[] ITEMS = { "Camera", "Tripod", "Audio Recorder" };
-    public static int[] DAILY_RATES = { 300, 175, 250 };
+    public static int[] DAILY_RATES = { 300, 150, 250 };
     public static int[] VALID_TOKENS = { 500, 200, 100, 50 };
 
     private static int[] insertedTokens = new int[20];
