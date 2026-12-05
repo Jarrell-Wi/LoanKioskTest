@@ -82,6 +82,7 @@ public class LoanKioskTests
     {
         Program.AddToken(100);
         Program.AddToken(50);
+        Assert.That(Program.TotalPaid(), Is.EqualTo(150));
         Program.ResetPayment();
         Assert.That(Program.TotalPaid(), Is.EqualTo(0));
     }
@@ -105,6 +106,7 @@ public class LoanKioskTests
     public void Test_MakeRefund_Rejects_Out_Of_Range_Values()
     {
         Assert.That(Program.MakeRefund(-1), Is.EqualTo(new int[0]));
+        Assert.That(Program.MakeRefund(0), Is.EqualTo(new int[0]));
         Assert.That(Program.MakeRefund(350), Is.EqualTo(new int[] {200, 100, 50}));
         Assert.That(Program.MakeRefund(-100), Is.EqualTo(new int[0]));
     }
