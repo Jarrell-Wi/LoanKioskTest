@@ -37,7 +37,7 @@ using System.Security.Principal;
 public static class Program
 {
     public static string[] ITEMS = { "Camera", "Tripod", "Audio Recorder" };
-    public static int[] DAILY_RATES = { 300, 150, 250 };
+    public static int[] DAILY_RATES = { 300, 150, 250 }; // Tripod price fix
     public static int[] VALID_TOKENS = { 500, 200, 100, 50 };
 
     private static int[] insertedTokens = new int[20];
@@ -79,9 +79,9 @@ public static class Program
     }
     public static int FindItemIndex(string userInput)
     {   
-        if (string.IsNullOrWhiteSpace(userInput)) {return -1;}
+        if (string.IsNullOrWhiteSpace(userInput)) {return -1;} // remove potential causes for recursive crash
 
-        userInput = StripTrailing(StripLeading(userInput.ToLower()));
+        userInput = StripTrailing(StripLeading(userInput.ToLower())); // normalise string and remove case sensitivity
         if (userInput == "1") return 0;
         if (userInput == "2") return 1;
         if (userInput == "3") return 2;
@@ -97,7 +97,7 @@ public static class Program
     // Returns the total charge, or -1 for an invalid item or duration.
     public static int CalculateCharge(int itemIndex, int days)
     {
-        if (itemIndex < 0 || itemIndex >= DAILY_RATES.Length)
+        if (itemIndex < 0 || itemIndex >= DAILY_RATES.Length) // >= to prevent OutOfRangError from 3
             return -1;
 
         if (days < 1 || days > 7)
@@ -125,7 +125,7 @@ public static class Program
     // Returns true when the token was stored; false when storage is full.
     public static bool AddToken(int token)
     {
-        if (insertedCount >= insertedTokens.Length) {return false;}
+        if (insertedCount >= insertedTokens.Length) {return false;} // Prevent crash on 21st Token
         insertedTokens[insertedCount] = token;
         insertedCount++;
         return true;
@@ -145,7 +145,7 @@ public static class Program
     // Examples: 350 -> [200, 100, 50], 0 -> [].
     public static int[] MakeRefund(int refundPence)
     {
-        if (refundPence <= 0) { return new int[0];}
+        if (refundPence <= 0) { return new int[0];} // prevent allocation of negative size
         int[] refund = new int[refundPence / 50 + 1];
         int count = 0;
 
@@ -192,12 +192,9 @@ public static class Program
         {
             if (insertedCount == 20)
             {
-                Console.WriteLine("Max amount of tokens reached, refunding payment");
-                foreach (int i in MakeRefund(TotalPaid()))
-                {
-                    Console.WriteLine($">{i}");
-                }
-                insertedCount = 0;
+                Console.WriteLine("Max amount of tokens reached, refunding payment"); // max token condition
+                foreach (int i in MakeRefund(TotalPaid())){Console.WriteLine($">{i}");}
+                ResetPayment();
                 insertedTokens = new int[20];
                 
                 
@@ -221,7 +218,7 @@ public static class Program
         else if (TotalPaid() > charge) {foreach (int i in MakeRefund(TotalPaid() - charge)){Console.WriteLine($"{i}");}}
     }
 
-    public static void CompleteLoan(int itemIndex, int days)
+    public static void CompleteLoan(int itemIndex, int days) // Changed to take 3 routes Insufficient Funds, Exact Payment and change dispensing
     {   // Get total cost
         int charge = CalculateCharge(itemIndex, days);
         // Check if valid charge, flag invalid loan details if not
@@ -239,7 +236,7 @@ public static class Program
         {
             Console.WriteLine($"Loan confirmed: {ITEMS[itemIndex]} for {days} day(s). No refund due.");
         }
-        // Overpayement, calculate refund and display using difference of paid and charge
+        // Overpayment, calculate refund and display using difference of paid and charge
         else
         {
             int refundDue = paid - charge;
