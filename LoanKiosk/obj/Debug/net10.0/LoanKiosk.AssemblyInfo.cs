@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoanKiosk")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+23c3778d64e44c87fa6b84fc9fdb05c50a4917dd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+96f2e1f8a1cffa815a43fe86e0aeba666f46b55f")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoanKiosk")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoanKiosk")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

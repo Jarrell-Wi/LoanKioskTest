@@ -44,15 +44,16 @@ public static class Program
     private static int insertedCount = 0;
 
     // Returns 0..2 for a valid number/name, otherwise -1.
+
     public static string StripLeading(string Word)
     {
-        if (string.IsNullOrEmpty(Word)){return "";}
+        if (string.IsNullOrWhiteSpace(Word)){return "";}
         if (Word[0] == ' ' ){ return StripLeading(Word[1..]);}
         return Word;
     }
     public static string StripTrailing(string Word)
     {
-        if (string.IsNullOrEmpty(Word)){return "";}
+        if (string.IsNullOrWhiteSpace(Word)){return "";}
         if (Word[^1] == ' '){ return StripTrailing(Word[0..^1]);}
         return Word;
     }
@@ -78,7 +79,7 @@ public static class Program
     }
     public static int FindItemIndex(string userInput)
     {   
-        if (string.IsNullOrEmpty(userInput)) {return -1;}
+        if (string.IsNullOrWhiteSpace(userInput)) {return -1;}
 
         userInput = StripTrailing(StripLeading(userInput.ToLower()));
         if (userInput == "1") return 0;
@@ -221,19 +222,24 @@ public static class Program
     }
 
     public static void CompleteLoan(int itemIndex, int days)
-    {
+    {   // Get total cost
         int charge = CalculateCharge(itemIndex, days);
-        if (charge < 0) {Console.WriteLine("Invalid loan details"); return;}
+        // Check if valid charge, flag invalid loan details if not
+        bool isValidCharge = charge >= 0;
+        if (!isValidCharge) {Console.WriteLine("Invalid loan details"); return;}
+        // Get total paid based on insertedTokens array sum
         int paid = TotalPaid();
-
+        // Insufficient funds
         if (paid < charge)
         {
             Console.WriteLine("Insufficient payment, loan not confirmed.");
         }
+        // Exact funds
         else if (paid == charge)
         {
             Console.WriteLine($"Loan confirmed: {ITEMS[itemIndex]} for {days} day(s). No refund due.");
         }
+        // Overpayement, calculate refund and display using difference of paid and charge
         else
         {
             int refundDue = paid - charge;
