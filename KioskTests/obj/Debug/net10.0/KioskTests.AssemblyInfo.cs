@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KioskTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c14f68f64a9b058cebc4cf9e30ad2b7f112cabfe")]
 [assembly: System.Reflection.AssemblyProductAttribute("KioskTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KioskTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

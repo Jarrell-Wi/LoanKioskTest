@@ -83,7 +83,7 @@ public static class Program
 
         userInput = StripTrailing(StripLeading(userInput.ToLower())); // normalise string and remove case sensitivity
         if (userInput == "1") return 0;
-        if (userInput == "2") return 1;
+        if (userInput == "2") return 1; //semicolon
         if (userInput == "3") return 2;
 
         for (int i = 0; i < ITEMS.Length; i++)
@@ -103,7 +103,7 @@ public static class Program
         if (days < 1 || days > 7)
             return -1;
 
-        return DAILY_RATES[itemIndex] * days;
+        return DAILY_RATES[itemIndex] * days; // + -> *
     }
 
     public static bool IsValidToken(int token)
