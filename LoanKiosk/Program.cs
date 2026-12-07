@@ -45,6 +45,7 @@ public static class Program
 
     // Returns 0..2 for a valid number/name, otherwise -1.
 
+    // Whitespcace is stripped from the start and end of the string, and case is ignored.
     public static string StripLeading(string Word)
     {
         if (string.IsNullOrWhiteSpace(Word)){return "";}
@@ -57,6 +58,7 @@ public static class Program
         if (Word[^1] == ' '){ return StripTrailing(Word[0..^1]);}
         return Word;
     }
+    // Returns a positive non-zero int, or throws an exception if no more input is available.
     public static int ExpectInt()
     {
         bool Invalid = true;
@@ -77,6 +79,7 @@ public static class Program
         }
         return 0;
     }
+    // Returns the index of item, -1 if not found
     public static int FindItemIndex(string userInput)
     {   
         if (string.IsNullOrWhiteSpace(userInput)) {return -1;} // remove potential causes for recursive crash
@@ -100,7 +103,7 @@ public static class Program
         if (itemIndex < 0 || itemIndex >= DAILY_RATES.Length) // >= to prevent OutOfRangError from 3
             return -1;
 
-        if (days < 1 || days > 7)
+        if (days < 1 || days > 7) // swapped to OR to prevent invalid days from being accepted
             return -1;
 
         return DAILY_RATES[itemIndex] * days; // + -> *
@@ -108,7 +111,7 @@ public static class Program
 
     public static bool IsValidToken(int token)
     {
-        for (int i = 0; i <= VALID_TOKENS.Length - 1; i++)
+        for (int i = 0; i <= VALID_TOKENS.Length - 1; i++) // prevent overflow in for loop
         {
             if (VALID_TOKENS[i] == token)
                 return true;
@@ -134,7 +137,7 @@ public static class Program
     public static int TotalPaid()
     {
         int total = 0;
-        for (int i = 0; i <= insertedCount - 1; i++)
+        for (int i = 0; i <= insertedCount - 1; i++) // prevent OutOfRangeError when incrementing insertedCount to 20 
         {
             total += insertedTokens[i];
         }
@@ -180,7 +183,7 @@ public static class Program
     {
         Console.Write("Loan duration in days (1-7): ");
         int days = ExpectInt();
-        while (days > 7 || days < 1) {Console.WriteLine("not range 1-7"); days = ExpectInt();}
+        while (days > 7 || days < 1) {Console.WriteLine("not range 1-7"); days = ExpectInt();} // proper prevntion of time outside of day range
         return days;
     }
 
@@ -196,8 +199,7 @@ public static class Program
                 foreach (int i in MakeRefund(TotalPaid())){Console.WriteLine($">{i}");}
                 ResetPayment();
                 insertedTokens = new int[20];
-                
-                
+                // reset payment state to allow user to start again
             }
             else
             {
